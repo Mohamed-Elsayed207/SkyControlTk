@@ -1,39 +1,87 @@
 # SKY CONTROL X
 
-## تعديل Route
+SKY CONTROL X is an educational air traffic simulator built with Python and Tkinter. Plan routes around storms, assign aircraft to runways, and watch the resulting landing schedule play out on a circular radar.
 
-من Distance اختار Manhattan للحركة في أربع اتجاهات أو Octile للثمانية وتكلفة قطر √2. Euclidean متاح مع الأربع أو الثمانية بتكلفة قطر √2، وChebyshev متاح كمان مع قطر تكلفته 1. القوائم بتظبط الاختيارات المتعارضة تلقائيًا. UCS بيرتب على g فقط. التغيير بيتطبّق مع Apply settings أو Compare All قبل التشغيل. أثناء التشغيل اضغط Apply & reset لبدء خطة جديدة من الدقيقة صفر.
+![Tower view showing aircraft, routes, and the landing queue](docs/radar.png)
 
-Blocked storms بيمنع المرور. Weighted بيسمح بالمرور وبيضيف Weather penalty لكل خلية عاصفة بتدخلها من 0 إلى 15. لو الخلية القطرية جنب عائق مانع، الحركة مابتقصش الزاوية. عدد الخطوات Moves منفصل عن التكلفة Cost. كل خطوة أفقية أو رأسية أساسها 1. بنقسم التكلفة الكلية على السرعة عشان نطلع ETA، والحركة بتمشي حسب تكلفة كل جزء بنفس القاعدة. الإعدادات الافتراضية لسه Manhattan وأربع اتجاهات وعواصف محجوبة.
+## Quick start
 
+Use Python 3.10 or newer. The desktop interface and GUI tests require Tkinter. The simulator uses only the Python standard library and runs offline.
 
-محاكي مطار تعليمي بواجهة Tkinter. شغّل الأوامر من نفس المجلد اللي فيه main.py باستخدام Python 3.10 أو أحدث مع Tk. مفيش تثبيت حزم أو اتصال بالإنترنت.
+From the directory containing `main.py`, run the desktop app.
 
-```powershell
+```bash
 python main.py
-python main.py --headless
-python -m unittest
-python main.py --course
 ```
 
-- ابدأ بـ **Compare All** واختار صف من الجدول. ارجع لـ **Tower** وافتح **World**. اضغط على طيارة أو اسمها في الطابور، عدّل بياناتها واضغط **Apply Settings** قبل اختيار طيارة تانية.
-- **Place / Remove Storm** بيفتح وضع تعديل العواصف. اضغط جوه الرادار للإضافة أو على عاصفة للإزالة. اقفل الوضع بزر **Finish Storms**.
-- **Start** للتشغيل والاستكمال، **Pause** للإيقاف، **Step** لدقيقة واحدة. **Reset** يرجع الزمن للصفر ويحتفظ بآخر إعدادات اتطبقت. افتح البرنامج من جديد لاستعادة القيم الأصلية.
-- اللون الأحمر مع علامة ! جنب قيمة الوقود معناه إن موعد الهبوط المحسوب بعد مهلة الوقود. الصف اللي عليه No route مالوش موعد هبوط. الوقت أعلى الشاشة بالدقائق والثواني، وقيم ETA وSlot بالدقائق العشرية.
-- نسخة Course المرجعية موجودة في `course/` منفصلة عن التنفيذ الجديد. لاختبارها ادخل المجلد ده وشغّل `python -m unittest` من جواه.
+To compare algorithms in the terminal without opening a window, run the headless report.
 
-[شرح الملفات والكود](docs/CODE_GUIDE.md) · [الديمو وأسئلة المناقشة](docs/DEMO_AND_QA.md) · [لقطة الواجهة](docs/radar.png)
+```bash
+python main.py --headless
+```
 
-النموذج بيستخدم خلايا افتراضية وفاصل زمني على كل مدرج. مفيش نمذجة لفصل الطيارات في الجو أو مسافات حقيقية. مخصص للمناقشة التعليمية فقط.
+Run the test suite from the same directory.
 
-## الشاشات الجديدة
+```bash
+python -m unittest discover -s tests
+```
 
-| الشاشة | تستخدمها إزاي |
-|---|---|
-| [Tower](docs/radar.png) | اضغط على الطيارة أو صفها. الخط المتصل الأخضر هو الباقي للمختارة، والذهبي هو اللي قطعته. W للانتظار و✓ للهبوط. |
-| [Compare](docs/compare.png) | Compare All قبل التشغيل بيحسب التلات طرق على نفس المدخلات. اختار نتيجة وارجع Tower. الجدول السفلي بيعرض البدائل للطيارة المختارة. |
-| [Genetic Lab](docs/lab.png) | اختار جيل وشوف أفضل كروموسوم فيه وترتيبه وجدوله. ده للفحص فقط، المحاكاة بتستخدم النتيجة النهائية. |
-| [Black Box](docs/blackbox.png) | اختار حدث عشان تسترجع إحداثيات الأسطول وقتها من الخطة المحفوظة. السجل موجود في ذاكرة الجلسة لحد قفل البرنامج. |
+## Try a scenario
 
-لوحات الشمال هي [Route](docs/route.png) و[GA](docs/ga.png) و[Weights](docs/weights.png) و[World](docs/world.png).
-في [عرض البحث](docs/frontier.png) الخلايا البترولي اتوسّعت والصفراء في قائمة الانتظار. فعّل الاختيارات أو حرّك السرعة لإعادة العرض. ده مستقل عن حركة الطيارات.
+1. Select **Compare All** to run A*, Uniform Cost Search, and Greedy Best-First Search on the same scenario. Select a result and return to **Tower**.
+2. Select an aircraft on the radar or in the landing queue. Open [World](docs/world.png) to change its speed, fuel deadline, or priority. Apply the changes before selecting another aircraft.
+3. Before starting, use **Place / Remove Storm** to add a storm or click inside an existing storm to remove it. Select **Finish Storms** when done.
+4. Use **Start** to run or resume, **Pause** to freeze the clock, and **Step** to advance one simulated minute. **Reset** returns to minute zero and keeps the last applied settings.
+
+The clock shows minutes and seconds. Flight times and landing slots use decimal minutes. **W** indicates an entry hold, **✓** marks a landing, and **!** flags a slot after the fuel deadline. Aircraft marked **No route** have no reachable runway and receive no landing slot.
+
+## How planning works
+
+### Route search
+
+Each algorithm searches from every aircraft entry point to every runway. A* ranks cells by accumulated cost plus estimated remaining cost. Uniform Cost Search uses accumulated cost alone. Greedy Best-First Search uses the estimate alone.
+
+Choose a distance estimate in [Route](docs/route.png). The interface adjusts incompatible settings automatically.
+
+| Movement | Supported estimates |
+| --- | --- |
+| Four directions | Manhattan, Euclidean, Chebyshev, Octile |
+| Eight directions, diagonal cost 1 | Chebyshev |
+| Eight directions, diagonal cost √2 | Octile, Euclidean, Chebyshev |
+
+Horizontal and vertical moves cost 1. Diagonal moves cannot cut across blocked corners. **Blocked** storms prevent entry. **Weighted** storms add a penalty of 0–15 for each storm cell entered. The default uses four directions, Manhattan distance, and blocked storms.
+
+**Moves** counts steps. **Cost** includes movement and weather charges. Dividing cost by speed gives flight time before any entry hold.
+
+### Landing schedule and separation
+
+A genetic algorithm searches for a landing order and runway assignments. It minimizes priority-weighted delay and penalties for exceeding fuel deadlines. Compare its performance with first-come, first-served and random schedules. Tune [GA settings](docs/ga.png) and [fitness weights](docs/weights.png) before running a new plan.
+
+Before playback, the simulator checks trajectories in landing order. It tries alternate routes or delays entry to maintain two grid cells of clearance. The default interval between landings on the same runway is four simulated minutes. These are educational simulation parameters, not real-world aviation standards.
+
+## Explore the results
+
+| View | What to inspect |
+| --- | --- |
+| [Tower](docs/radar.png) | Select an aircraft to follow its planned route and current position. |
+| [Compare](docs/compare.png) | Compare moves, expanded nodes, runtime, delays, and runway alternatives. |
+| [Search replay](docs/frontier.png) | Follow expanded cells and the search frontier independently of the flight clock. |
+| [Genetic Lab](docs/lab.png) | Select a generation to inspect its best chromosome and decoded schedule. |
+| [Black Box](docs/blackbox.png) | Inspect fleet positions at a recorded event without moving the live clock. The log lasts for the current session. |
+
+## Project structure
+
+| Location | Responsibility |
+| --- | --- |
+| [main.py](main.py) | Desktop and headless entry point |
+| [atc/domain](atc/domain) | Aircraft, runways, grid cells, and movement costs |
+| [atc/scenario.py](atc/scenario.py) | Scenario generation and storm editing |
+| [atc/search](atc/search) | Pathfinding algorithms and route reconstruction |
+| [atc/scheduling](atc/scheduling) | Genetic optimization, fitness scoring, and baselines |
+| [atc/experiments.py](atc/experiments.py) | Search and scheduling comparisons |
+| [atc/separation.py](atc/separation.py) | Trajectory checks, rerouting, and entry holds |
+| [atc/simulation.py](atc/simulation.py) | Simulation clock and aircraft positions |
+| [atc/gui.py](atc/gui.py) and [atc/radar.py](atc/radar.py) | Desktop controls and radar rendering |
+| [tests](tests) | Automated tests |
+
+Additional guides in Arabic are available in the [code walkthrough](docs/CODE_GUIDE.md) and [demo and discussion guide](docs/DEMO_AND_QA.md).

@@ -1,21 +1,13 @@
 """Entry point for the desktop simulator and console."""
 import argparse
-from pathlib import Path
-import subprocess
-import sys
 
 
 def main() -> None:
-    """Keep the earlier coursework isolated in its own interpreter."""
+    """Launch the simulator or print the comparison report."""
     parser = argparse.ArgumentParser(description=__doc__)
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--headless", action="store_true")
-    mode.add_argument("--course", action="store_true")
-    args = parser.parse_args()
-    if args.course:
-        folder = Path(__file__).resolve().parent / "course"
-        subprocess.run([sys.executable, "main.py"], cwd=folder, check=True)
-    elif args.headless:
+    parser.add_argument("--headless", action="store_true",
+                        help="Print the comparison report without opening Tk.")
+    if parser.parse_args().headless:
         from atc.cli import main as report
         report()
     else:
